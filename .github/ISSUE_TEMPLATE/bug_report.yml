@@ -1,0 +1,62 @@
+name: Bug report / Hata bildirimi
+description: Something does not work as expected. / Bir şey beklendiği gibi çalışmıyor.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please do not paste personal file paths,
+        e-mail addresses or SMTP passwords.
+        Sorunu bildirdiğin için teşekkürler. Kişisel dosya yollarını, e-posta adreslerini ve SMTP
+        parolalarını yapıştırma.
+
+        Security problems: do not open an issue, read SECURITY.md.
+        Güvenlik açıkları için issue açma, SECURITY.md dosyasını oku.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS (Apple silicon)
+        - macOS (Intel)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Clearo version / sürümü
+      placeholder: "0.5.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Bölüm
+      options:
+        - Overview / Genel Bakış
+        - Build artifacts / Build artıkları
+        - Package caches / Paket önbellekleri
+        - Xcode & simulators / Xcode & simülatörler
+        - Folder organizing / Klasör düzeni
+        - Disk analysis / Disk analizi
+        - History & undo / Geçmiş & geri al
+        - E-mail alerts / Bildirimler
+        - Settings / Kurallar & ayarlar
+        - Install or start-up / Kurulum ya da açılış
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Ne oldu?
+      description: Steps to reproduce, what you expected and what you saw. / Adımlar, beklediğin ve gördüğün.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error log / Hata günlüğü
+      description: |
+        The last lines of errors.log, if any. Windows: %LOCALAPPDATA%\DevSweep\errors.log,
+        macOS: ~/Library/Application Support/Clearo/errors.log
+      render: text

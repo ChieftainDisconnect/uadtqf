@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Clearo</AssemblyName>
+    <Product>Clearo</Product>
+    <ApplicationIcon>Assets\clearo.ico</ApplicationIcon>
+    <RootNamespace>DevSweep.App</RootNamespace>
+    <Version>0.5.0</Version>
+    <UiDir>$(MSBuildThisFileDirectory)..\..\ui\</UiDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DevSweep.Host\DevSweep.Host.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\clearo.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+
+  <!-- React/Astryx UI build output, served by WebView2 from https://app.devsweep/ -->
+  <ItemGroup>
+    <None Include="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Build the UI when its output is missing, or always in Release. -->
+  <Target Name="BuildUi" BeforeTargets="BeforeBuild"
+          Condition="('$(Configuration)' == 'Release' Or !Exists('wwwroot\index.html')) And Exists('$(UiDir)package.json')">
+    <Exec Command="npm run build" WorkingDirectory="$(UiDir)" />
+    <!-- The build replaces the hashed asset files: drop the names found at evaluation time. -->
+    <ItemGroup>
+      <None Remove="wwwroot\**" />
+      <None Include="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>

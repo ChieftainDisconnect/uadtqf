@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Business: the rules. Managers behind IXService interfaces, scanners, quarantine, alert rules and user messages. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DevSweep.DataAccess\DevSweep.DataAccess.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The alert mail template and the logo it embeds. -->
+    <EmbeddedResource Include="Utilities\Mail\AlertMail.html" LogicalName="Clearo.AlertMail.html" />
+    <EmbeddedResource Include="Utilities\Mail\clearo-mail.png" LogicalName="Clearo.AlertMail.png" />
+    <InternalsVisibleTo Include="DevSweep.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="DevSweep.Business.Abstract" />
+    <Using Include="DevSweep.Business.Constants" />
+    <Using Include="DevSweep.Business.Utilities.FileOperations" />
+    <Using Include="DevSweep.Business.Utilities.Scanning" />
+    <Using Include="DevSweep.Business.ValidationRules" />
+    <Using Include="DevSweep.Core.Utilities.Commands" />
+    <Using Include="DevSweep.Core.Utilities.Formats" />
+    <Using Include="DevSweep.Core.Utilities.IO" />
+    <Using Include="DevSweep.Core.Utilities.Monitoring" />
+    <Using Include="DevSweep.Core.Utilities.Results" />
+    <Using Include="DevSweep.Core.Utilities.Serialization" />
+    <Using Include="DevSweep.DataAccess.Abstract" />
+    <Using Include="DevSweep.Entities.Concrete.Alerts" />
+    <Using Include="DevSweep.Entities.Concrete.Caches" />
+    <Using Include="DevSweep.Entities.Concrete.Disk" />
+    <Using Include="DevSweep.Entities.Concrete.Drives" />
+    <Using Include="DevSweep.Entities.Concrete.Folders" />
+    <Using Include="DevSweep.Entities.Concrete.History" />
+    <Using Include="DevSweep.Entities.Concrete.Options" />
+    <Using Include="DevSweep.Entities.Concrete.Packages" />
+    <Using Include="DevSweep.Entities.Concrete.Projects" />
+    <Using Include="DevSweep.Entities.Concrete.Scans" />
+    <Using Include="DevSweep.Entities.Concrete.Settings" />
+    <Using Include="DevSweep.Entities.Concrete.Xcode" />
+    <Using Include="DevSweep.Entities.DTOs" />
+  </ItemGroup>
+
+</Project>

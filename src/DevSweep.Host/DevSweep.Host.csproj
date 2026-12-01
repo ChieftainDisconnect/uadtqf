@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Host: the API layer of the desktop shells. The JSON bridge, its controllers and the service registration. Shared by Windows and macOS. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DevSweep.Business\DevSweep.Business.csproj" />
+    <ProjectReference Include="..\DevSweep.Infrastructure\DevSweep.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DevSweep.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="DevSweep.Business.Abstract" />
+    <Using Include="DevSweep.Business.Constants" />
+    <Using Include="DevSweep.Core.Utilities.Results" />
+    <Using Include="DevSweep.Core.Utilities.Serialization" />
+    <Using Include="DevSweep.Entities.Concrete.Settings" />
+    <Using Include="DevSweep.Entities.DTOs" />
+    <Using Include="DevSweep.Host.Routing" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    macOS shell: a Photino window (the system's WKWebView) showing the same React UI as Windows.
+    Build the .app with build/macos/build-app.sh on a Mac; "dotnet run" also works for a quick look.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Clearo</AssemblyName>
+    <RootNamespace>DevSweep.Mac</RootNamespace>
+    <Product>Clearo</Product>
+    <Version>0.5.0</Version>
+    <RuntimeIdentifiers>osx-arm64;osx-x64</RuntimeIdentifiers>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <UiDir>$(MSBuildThisFileDirectory)..\..\ui\</UiDir>
+    <UiOut>$(MSBuildThisFileDirectory)..\DevSweep.App\wwwroot\</UiOut>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DevSweep.Host\DevSweep.Host.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Photino.NET" Version="4.0.16" />
+  </ItemGroup>
+
+  <!-- The UI is built once by Vite into DevSweep.App/wwwroot and shared by both shells. -->
+  <ItemGroup>
+    <None Include="$(UiOut)**" Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="BuildUi" BeforeTargets="BeforeBuild"
+          Condition="'$(SkipUiBuild)' != 'true' And ('$(Configuration)' == 'Release' Or !Exists('$(UiOut)index.html')) And Exists('$(UiDir)package.json')">
+    <Exec Command="npm run build" WorkingDirectory="$(UiDir)" />
+    <!-- The build replaces the hashed asset files: drop the names found at evaluation time. -->
+    <ItemGroup>
+      <None Remove="$(UiOut)**" />
+      <_UiFile Include="$(UiOut)**" />
+      <None Include="@(_UiFile)" Link="wwwroot\%(_UiFile.RecursiveDir)%(_UiFile.Filename)%(_UiFile.Extension)" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>

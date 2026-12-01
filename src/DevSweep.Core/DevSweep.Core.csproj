@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Core: infrastructure that knows nothing about Clearo (results, file repositories, path and process helpers, service contracts). No business logic here. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MimeMessage is part of the IMailSender contract. -->
+    <PackageReference Include="MimeKit.Core" Version="5.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DevSweep.Tests" />
+  </ItemGroup>
+
+</Project>

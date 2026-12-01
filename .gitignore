@@ -1,0 +1,15 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# UI build output is generated from ui/ (npm run build)
+src/DevSweep.App/wwwroot/
+
+ui/node_modules/
+ui/dist/
+
+# macOS app build output (build/macos/build-app.sh)
+dist/

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="DevSweep.Business.Abstract" />
+    <Using Include="DevSweep.Business.Constants" />
+    <Using Include="DevSweep.Business.Utilities.Alerts" />
+    <Using Include="DevSweep.Business.Utilities.FileOperations" />
+    <Using Include="DevSweep.Business.Utilities.Mail" />
+    <Using Include="DevSweep.Business.Utilities.Scanning" />
+    <Using Include="DevSweep.Business.ValidationRules" />
+    <Using Include="DevSweep.Core.Utilities.Commands" />
+    <Using Include="DevSweep.Core.Utilities.IO" />
+    <Using Include="DevSweep.Core.Utilities.Monitoring" />
+    <Using Include="DevSweep.Entities.Concrete.Alerts" />
+    <Using Include="DevSweep.Entities.Concrete.Disk" />
+    <Using Include="DevSweep.Entities.Concrete.Folders" />
+    <Using Include="DevSweep.Entities.Concrete.History" />
+    <Using Include="DevSweep.Entities.Concrete.Options" />
+    <Using Include="DevSweep.Entities.Concrete.Projects" />
+    <Using Include="DevSweep.Entities.Concrete.Scans" />
+    <Using Include="DevSweep.Entities.Concrete.Settings" />
+    <Using Include="DevSweep.Entities.Concrete.Xcode" />
+    <Using Include="DevSweep.Entities.DTOs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DevSweep.Host\DevSweep.Host.csproj" />
+  </ItemGroup>
+
+</Project>

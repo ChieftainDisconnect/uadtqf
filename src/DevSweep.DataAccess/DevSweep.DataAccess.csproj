@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- DataAccess: reads and writes the app's JSON files (settings, history, last results). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DevSweep.Entities\DevSweep.Entities.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="DevSweep.Core.DataAccess.Json" />
+    <Using Include="DevSweep.Core.Utilities.Serialization" />
+    <Using Include="DevSweep.Entities.Concrete.Disk" />
+    <Using Include="DevSweep.Entities.Concrete.History" />
+    <Using Include="DevSweep.Entities.Concrete.Options" />
+    <Using Include="DevSweep.Entities.Concrete.Scans" />
+    <Using Include="DevSweep.Entities.Concrete.Settings" />
+    <Using Include="DevSweep.Entities.Concrete.State" />
+  </ItemGroup>
+
+</Project>

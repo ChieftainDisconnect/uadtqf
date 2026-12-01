@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Entities: the data the app keeps and shows (Concrete) and the shapes passed between layers (DTOs). No logic. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DevSweep.Core\DevSweep.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="DevSweep.Core.Entities" />
+    <Using Include="DevSweep.Entities.Concrete.Alerts" />
+    <Using Include="DevSweep.Entities.Concrete.Caches" />
+    <Using Include="DevSweep.Entities.Concrete.Disk" />
+    <Using Include="DevSweep.Entities.Concrete.Drives" />
+    <Using Include="DevSweep.Entities.Concrete.Folders" />
+    <Using Include="DevSweep.Entities.Concrete.History" />
+    <Using Include="DevSweep.Entities.Concrete.Options" />
+    <Using Include="DevSweep.Entities.Concrete.Packages" />
+    <Using Include="DevSweep.Entities.Concrete.Projects" />
+    <Using Include="DevSweep.Entities.Concrete.Scans" />
+    <Using Include="DevSweep.Entities.Concrete.Settings" />
+    <Using Include="DevSweep.Entities.Concrete.State" />
+    <Using Include="DevSweep.Entities.Concrete.Xcode" />
+  </ItemGroup>
+
+</Project>

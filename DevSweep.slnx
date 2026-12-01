@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DevSweep.App/DevSweep.App.csproj" />
+    <Project Path="src/DevSweep.Business/DevSweep.Business.csproj" />
+    <Project Path="src/DevSweep.Core/DevSweep.Core.csproj" />
+    <Project Path="src/DevSweep.DataAccess/DevSweep.DataAccess.csproj" />
+    <Project Path="src/DevSweep.Entities/DevSweep.Entities.csproj" />
+    <Project Path="src/DevSweep.Host/DevSweep.Host.csproj" />
+    <Project Path="src/DevSweep.Infrastructure/DevSweep.Infrastructure.csproj" />
+    <Project Path="src/DevSweep.Mac/DevSweep.Mac.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DevSweep.Tests/DevSweep.Tests.csproj" />
+  </Folder>
+</Solution>
